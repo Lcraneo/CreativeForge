@@ -1,0 +1,17 @@
+# 本地 AI 推理专用依赖（挑战一：本地抠图）
+# 版本经 2026-11-05 在 Python 3.11.9 (Windows x64) 上验证安装
+openvino==2026.4.1
+onnx==1.23.2
+numpy==2.4.6
+# 测试脚本使用的进程内存采样
+psutil==7.2.2
+# H8 本地 SDXL-Turbo/LCM 推理运行时；模型权重单独存放，不进 Git
+openvino-genai==2026.4.1
+# 本地 GPU 生图（SDXL-Turbo，RTX 3050 4GB 用 4bit UNet + CPU offload）
+# torch 的 CUDA wheel 不在 PyPI，需单独安装：
+#   pip install torch==2.5.1+cu121 --index-url https://download.pytorch.org/whl/cu121
+diffusers>=0.35,<0.36
+transformers==4.46.3
+accelerate==1.1.1
+bitsandbytes>=0.50
+safetensors>=0.8

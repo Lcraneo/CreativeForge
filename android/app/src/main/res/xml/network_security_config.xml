@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- The backend is commonly exposed over an arbitrary private LAN IP.
+         The WebView is still restricted by MainActivity to the configured
+         backend origin; cleartext is enabled here only for that local HTTP
+         deployment mode. HTTPS remains supported without special handling. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

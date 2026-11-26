@@ -1,0 +1,11 @@
+.gradle/
+.gradle-cache/
+.toolchain/
+local.properties
+build/
+captures/
+.idea/
+*.iml
+
+# 真机验收证据（截图、控件快照、测试包，体积大，不入库）
+/artifacts/*/
