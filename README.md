@@ -1,5 +1,8 @@
 # CreativeForge
 
+> **在线体验：** [打开 CreativeForge 在线体验版 ↗](https://creativeforge.pages.dev) · [开发者主页](https://lcraneo.github.io/)
+
+
 CreativeForge 是一个面向游戏开发的 AI 资产生产工作台。用户输入自然语言创意，
 由智能体完成规划与调度，再通过像素重建、动画对齐、引擎导入、场景编译和试玩管线，
 生成可进入 Unity、Cocos 或 Godot 的角色、动画和工程资产。
