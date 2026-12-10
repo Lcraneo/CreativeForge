@@ -19,12 +19,17 @@
     {
       "class_name": "CreativeForgeContainer",
       "scheduling_policy": "durable_object",
-      "max_instances": 1,
       "images": {
         "base": {
           "dockerfile": "./Dockerfile"
         }
       }
+    }
+  ],
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["CreativeForgeContainer"]
     }
   ],
   "durable_objects": {
