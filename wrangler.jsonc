@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "creativeforge-api",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "STUDIO_CORS_ORIGINS": "https://creativeforge.pages.dev",
+    "STUDIO_RATE_LIMIT": "30",
+    "CF_AI_MODE": "cloud",
+    "CF_DAILY_GENERATION_LIMIT": "5",
+    "CF_CONTAINER_INSTANCE": "standard-1",
+    "CF_CONTAINER_INACTIVITY_MS": "900000"
+  },
+  "containers": [
+    {
+      "class_name": "CreativeForgeContainer",
+      "scheduling_policy": "durable_object",
+      "max_instances": 1,
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CREATIVEFORGE_CONTAINER",
+        "class_name": "CreativeForgeContainer"
+      }
+    ]
+  },
+  "exports": {
+    "CreativeForgeContainer": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}
