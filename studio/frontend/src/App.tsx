@@ -5,6 +5,7 @@ import Layout from "./components/Layout";
 import { OpeningSequence } from "./components/opening/OpeningSequence";
 
 // 路由级代码分割：每个页面独立 chunk，首屏只加载当前路由
+const PublicPlay = lazy(() => import("./pages/PublicPlay"));
 const Home = lazy(() => import("./pages/Home"));
 const AgentDashboard = lazy(() => import("./pages/AgentDashboard"));
 const AssetInspector = lazy(() => import("./pages/AssetInspector"));
@@ -31,6 +32,20 @@ function PageFallback() {
 }
 
 export default function App() {
+  // The public Pages deployment has no Studio API. Local and self-hosted
+  // installations retain the full workspace and its live API.
+  const publicPlay =
+    import.meta.env.VITE_PUBLIC_PLAY === "true" ||
+    /(^|\.)creativeforge\.pages\.dev$/.test(window.location.hostname);
+  if (publicPlay) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<PageFallback />}>
+          <PublicPlay />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
   return (
     <ErrorBoundary>
       <OpeningSequence />

@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { api, backendUrl } from "../api/client";
 import { Icon } from "../components/icons";
 import { TouchButton, TouchControlsLayer, TouchJoystick, useTouchControls } from "../components/TouchControls";
+import type { Trial } from "./PublicPlay";
 import { SelectedAssetBoundary } from "../components/SelectedAssetBoundary";
 import {
   Badge,
@@ -103,11 +104,14 @@ export default function PveStage() {
   );
 }
 
-function PveContent({ selected }: { selected: CreativeAsset | null }) {
+export function PveContent({ selected, trial }: {
+  selected: Pick<CreativeAsset, "id" | "name"> | null;
+  trial?: Trial;
+}) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
-  const sceneId = searchParams.get("scene");
+  const sceneId = trial?.scene.id ?? searchParams.get("scene");
   const stageBoxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const runtimeRef = useRef<PveRuntime | null>(null);
@@ -132,7 +136,8 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
   const sceneQuery = useQuery({
     queryKey: ["pve-scene", sceneId],
     queryFn: ({ signal }) => api.getScene(sceneId!, { signal, silent: true }),
-    enabled: Boolean(sceneId),
+    initialData: trial?.scene,
+    enabled: !trial && Boolean(sceneId),
     retry: false,
   });
   const scene = sceneQuery.data;
@@ -155,11 +160,12 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
   const history = useQuery({
     queryKey: ["pve-people"],
     queryFn: () => api.listHistory({ kind: "character", limit: 12 }),
-    enabled: pickerOpen,
+    enabled: !trial && pickerOpen,
   });
   const enemyRoster = useQuery({
     queryKey: ["pve-enemies"],
     queryFn: () => api.listPveEnemies(),
+    enabled: !trial,
     refetchInterval: (query) =>
       query.state.data?.enemies.some((enemy) => !["ready", "failed"].includes(enemy.status))
         ? 1800
@@ -202,7 +208,8 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
       api.playtestPreviews(selected?.id, {
         actions: ["idle", "walk", "run", "jump"],
       }),
-    enabled: Boolean(selected?.id),
+    initialData: trial?.motion,
+    enabled: !trial && Boolean(selected?.id),
   });
   const enemyPreviewQueries = useQueries({
     queries: enemyAssetIds.map((assetId) => ({
@@ -215,7 +222,8 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
         api.playtestPreviews(assetId, {
           actions: ["idle", "walk", "attack"],
         }),
-      enabled: Boolean(assetId),
+      initialData: trial?.enemies[assetId],
+      enabled: !trial && Boolean(assetId),
     })),
   });
   const enemyPreviewStamp = enemyPreviewQueries.map((query) => query.dataUpdatedAt).join(":");
@@ -598,6 +606,7 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
     );
   }
 
+  const backToScenes = () => navigate(trial ? "/scenes?asset=" + selected?.id : "/scenes");
   const playerLoadFailed =
     playerPreviews.isError ||
     (!playerPreviews.isLoading &&
@@ -817,7 +826,7 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
                   hp={hud.hp}
                   onAdvance={advanceStage}
                   onRestart={restartCampaign}
-                  onBack={() => navigate("/scenes")}
+                  onBack={backToScenes}
                 />
               )}
               {hud?.phase === "campaign_won" && (
@@ -826,7 +835,7 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
                   title={`${hud.grade} 级 · 战役通关`}
                   detail={`三关全部完成 · ${hud.elapsed.toFixed(1)}s · 受伤 ${hud.damageTaken} · 防御 ${hud.guardsUsed} · 命中率 ${Math.round(hud.accuracy * 100)}%${bestTime ? ` · 最佳 ${bestTime.toFixed(1)}s` : ""}`}
                   onRestart={restartCampaign}
-                  onBack={() => navigate("/scenes")}
+                  onBack={backToScenes}
                 />
               )}
               {hud?.phase === "campaign_lost" && (
@@ -836,7 +845,7 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
                   detail={`已清除 ${hud.kills}/${hud.stageTotal} 个敌人 · 重试本关会恢复到进入该关时的生命与统计`}
                   onRestart={retryStage}
                   restartLabel={`重试第 ${hud.stageIndex} 关`}
-                  onBack={() => navigate("/scenes")}
+                  onBack={backToScenes}
                 />
               )}
             </div>
@@ -847,9 +856,9 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
               <Button variant="primary" size="sm" icon="refresh" onClick={restartCampaign}>
                 重新开始战役
               </Button>
-              <Button variant="secondary" size="sm" icon="cube" onClick={() => setPickerOpen(true)}>
+              {!trial && <Button variant="secondary" size="sm" icon="cube" onClick={() => setPickerOpen(true)}>
                 更换出战角色
-              </Button>
+              </Button>}
               <span className="text-[11px] text-ink-4 pointer-coarse:hidden">
                 WASD / 方向键八向移动 · Shift 奔跑 · 空格跳跃 · F / J 单发攻击 · Q / E 上下瞄准 · K 防御 · L 闪避 · P 暂停 · Enter 进入下一关
               </span>
@@ -882,6 +891,7 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
 
         <aside className="col-span-12 flex flex-col gap-3 lg:col-span-4">
           <CampaignSequenceCard
+            readOnly={Boolean(trial)}
             stages={campaign.stages}
             profiles={readyEnemyProfiles}
             editingStageId={sequenceStageId}
@@ -908,12 +918,12 @@ function PveContent({ selected }: { selected: CreativeAsset | null }) {
             )}
           </Card>
 
-          <PveEnemyForge
+          {!trial && <PveEnemyForge
             profiles={enemyRoster.data?.enemies ?? []}
             loading={enemyRoster.isLoading}
             difficulty={scene.gameplay.difficulty}
             onRefresh={() => void enemyRoster.refetch()}
-          />
+          />}
         </aside>
       </div>
 
@@ -1360,6 +1370,7 @@ function drawFallbackActor(
 }
 
 function CampaignSequenceCard({
+  readOnly,
   stages,
   profiles,
   editingStageId,
@@ -1371,6 +1382,7 @@ function CampaignSequenceCard({
   onChange,
   onSave,
 }: {
+  readOnly: boolean;
   stages: PveStage[];
   profiles: PveEnemyProfile[];
   editingStageId: PveStageId | null;
@@ -1390,7 +1402,7 @@ function CampaignSequenceCard({
       right={<Badge tone="neutral">{stages.length} 关</Badge>}
     >
       <p className="mb-2 text-[10.5px] leading-4 text-ink-4">
-        按关卡列出当前阵容。自定义只替换目标关，小怪与 Boss 槽位会按类型筛选敌人池。
+        {readOnly ? "清除前两关的小怪，第三关挑战守关 Boss。" : "按关卡列出当前阵容。自定义只替换目标关，小怪与 Boss 槽位会按类型筛选敌人池。"}
       </p>
       <div className="flex flex-col gap-2">
         {stages.map((stage, index) => {
@@ -1407,7 +1419,7 @@ function CampaignSequenceCard({
                 <Badge tone={stage.kind === "boss" ? "danger" : "neutral"}>
                   {stage.kind === "boss" ? "BOSS" : `${stage.enemies.length} 小怪`}
                 </Badge>
-                {!editing && editingStageId === null && (
+                {!readOnly && !editing && editingStageId === null && (
                   <Button
                     variant="ghost"
                     size="sm"
@@ -1962,7 +1974,7 @@ function StageClearedOverlay({
             重启战役
           </Button>
           <Button variant="ghost" size="sm" icon="grid" onClick={onBack}>
-            返回工坊
+            返回场景选择
           </Button>
         </div>
         <p className="mt-2 text-[10px] text-ink-4">
@@ -2006,7 +2018,7 @@ function ResultOverlay({
             {restartLabel}
           </Button>
           <Button variant="secondary" size="sm" icon="grid" onClick={onBack}>
-            返回场景工坊
+            返回场景选择
           </Button>
         </div>
       </div>

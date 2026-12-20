@@ -12,6 +12,7 @@ import {
   Text as KonvaText,
 } from "react-konva";
 import { useQuery } from "@tanstack/react-query";
+import type { Trial } from "./PublicPlay";
 import { SelectedAssetBoundary } from "../components/SelectedAssetBoundary";
 import { api } from "../api/client";
 import {
@@ -139,15 +140,19 @@ export default function ArcadeStage() {
   );
 }
 
-function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
+export function ArcadeContent({ selected, trial }: {
+  selected: Pick<CreativeAsset, "id" | "name"> | null;
+  trial?: Trial;
+}) {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const selectedAssetId = selected?.id ?? null;
-  const sceneId = searchParams.get("scene");
+  const sceneId = trial?.scene.id ?? searchParams.get("scene");
   const sceneQuery = useQuery({
     queryKey: ["arcade-scene", sceneId],
     queryFn: ({ signal }) => api.getScene(sceneId!, { signal, silent: true }),
-    enabled: Boolean(sceneId),
+    initialData: trial?.scene,
+    enabled: !trial && Boolean(sceneId),
     retry: false,
   });
   const scene =
@@ -246,7 +251,7 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
   const history = useQuery({
     queryKey: ["arcade-people"],
     queryFn: () => api.listHistory({ kind: "character", limit: 12 }),
-    enabled: pickerOpen,
+    enabled: !trial && pickerOpen,
   });
   const people = useMemo(
     () =>
@@ -262,7 +267,8 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
   const previews = useQuery({
     queryKey: ["playtest-previews", selectedAssetId],
     queryFn: () => api.playtestPreviews(selectedAssetId!),
-    enabled: Boolean(selectedAssetId),
+    initialData: trial?.motion,
+    enabled: !trial && Boolean(selectedAssetId),
     // 服务端首帧可能较慢（重新渲染条带），但不再无限重试把页面卡死
     retry: 1,
   });
@@ -396,7 +402,7 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
   // 键盘与触控共用同一触发路径：一次性动作 = 入队/置窗口，持续动作 = 键集合
   function triggerKey(key: string) {
     if (key === "arrowup") jumpQueuedAtRef.current = performance.now();
-    if (key === " ") {
+    if (key === " " && images.attack) {
       // 覆盖窗口按 attack 自己的帧长算，完整播完一套帧再回落
       attackUntilRef.current = performance.now() + clipDurationMs(clips, "attack", ATTACK_TAIL_MS);
     }
@@ -972,7 +978,7 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
                 }
               >
                 <TouchButton label="跳" tone="primary" onPress={() => triggerKey("arrowup")} />
-                <TouchButton label="攻" onPress={() => triggerKey(" ")} />
+                {images.attack && <TouchButton label="攻" onPress={() => triggerKey(" ")} />}
                 <TouchButton
                   label="跑"
                   onPress={() => holdKey("shift", true)}
@@ -1004,11 +1010,11 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
                       再跑一次
                     </Button>
                     {scene && (
-                      <Button variant="secondary" size="sm" icon="grid" onClick={() => navigate("/scenes")}>
-                        返回场景工坊
+                      <Button variant="secondary" size="sm" icon="grid" onClick={() => navigate(trial ? "/scenes?asset=" + selectedAssetId : "/scenes")}>
+                        {trial ? "更换场景" : "返回场景工坊"}
                       </Button>
                     )}
-                    <Button
+                    {!trial && <Button
                       variant="secondary"
                       size="sm"
                       icon="gauge"
@@ -1017,7 +1023,7 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
                       }
                     >
                       查看资产档案
-                    </Button>
+                    </Button>}
                   </div>
                 </div>
               </div>
@@ -1049,19 +1055,19 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
               >
                 重新开始
               </Button>
-              <Button
+              {!trial && <Button
                 variant="secondary"
                 size="sm"
                 icon="cube"
                 onClick={() => setPickerOpen(true)}
               >
                 选择受检人物
-              </Button>
+              </Button>}
               <span className="text-[11px] text-ink-4 pointer-coarse:hidden">
-                ← → 移动 · Shift 奔跑 · ↑ 跳跃 · 空格 攻击
+                ← → 移动 · Shift 奔跑 · ↑ 跳跃{images.attack && " · 空格 攻击"}
               </span>
               <span className="hidden text-[11px] text-ink-4 pointer-coarse:inline">
-                触屏操作：左下摇杆移动，右下按钮跳跃 / 攻击 / 奔跑
+                触屏操作：左下摇杆移动，右下按钮跳跃{images.attack && " / 攻击"} / 奔跑
               </span>
             </div>
             <div

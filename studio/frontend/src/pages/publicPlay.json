@@ -1,0 +1,2200 @@
+{
+  "players": [
+    {
+      "id": "night",
+      "name": "黑衣女孩",
+      "portrait": "/play/night.webp",
+      "motion": {
+        "strips": {
+          "idle": {
+            "url": "/play/night-idle.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 197,
+            "fps": 16,
+            "engine": "sprite"
+          },
+          "walk": {
+            "url": "/play/night-walk.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 196,
+            "fps": 16,
+            "engine": "sprite"
+          },
+          "run": {
+            "url": "/play/night-run.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 200,
+            "fps": 16,
+            "engine": "sprite"
+          },
+          "jump": {
+            "url": "/play/night-jump.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 234,
+            "fps": 16,
+            "engine": "sprite"
+          },
+          "attack": {
+            "url": "/play/night-attack.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 201,
+            "fps": 16,
+            "engine": "sprite"
+          }
+        },
+        "previews": {
+          "idle": "/play/night-idle.webp",
+          "walk": "/play/night-walk.webp",
+          "run": "/play/night-run.webp",
+          "jump": "/play/night-jump.webp",
+          "attack": "/play/night-attack.webp"
+        },
+        "actions": [
+          "idle",
+          "walk",
+          "run",
+          "jump",
+          "attack"
+        ]
+      }
+    },
+    {
+      "id": "sword",
+      "name": "雾蓝巡游剑士",
+      "portrait": "/play/sword.webp",
+      "motion": {
+        "strips": {
+          "idle": {
+            "url": "/play/sword-idle.webp",
+            "frames": 16,
+            "width": 288,
+            "height": 288,
+            "fps": 12,
+            "engine": "ai-video"
+          },
+          "walk": {
+            "url": "/play/sword-walk.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 195,
+            "fps": 16,
+            "engine": "sprite"
+          },
+          "run": {
+            "url": "/play/sword-run.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 199,
+            "fps": 16,
+            "engine": "sprite"
+          },
+          "jump": {
+            "url": "/play/sword-jump.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 234,
+            "fps": 16,
+            "engine": "sprite"
+          },
+          "attack": {
+            "url": "/play/sword-attack.webp",
+            "frames": 16,
+            "width": 288,
+            "height": 288,
+            "fps": 12,
+            "engine": "ai-video"
+          }
+        },
+        "previews": {
+          "idle": "/play/sword-idle.webp",
+          "walk": "/play/sword-walk.webp",
+          "run": "/play/sword-run.webp",
+          "jump": "/play/sword-jump.webp",
+          "attack": "/play/sword-attack.webp"
+        },
+        "actions": [
+          "idle",
+          "walk",
+          "run",
+          "jump",
+          "attack"
+        ]
+      }
+    },
+    {
+      "id": "ox",
+      "name": "牛来",
+      "portrait": "/play/ox.webp",
+      "motion": {
+        "strips": {
+          "idle": {
+            "url": "/play/ox-idle.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 199,
+            "fps": 16,
+            "engine": "sprite"
+          },
+          "walk": {
+            "url": "/play/ox-walk.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 198,
+            "fps": 16,
+            "engine": "sprite"
+          },
+          "run": {
+            "url": "/play/ox-run.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 214,
+            "fps": 16,
+            "engine": "sprite"
+          },
+          "jump": {
+            "url": "/play/ox-jump.webp",
+            "frames": 16,
+            "width": 256,
+            "height": 238,
+            "fps": 16,
+            "engine": "sprite"
+          }
+        },
+        "previews": {
+          "idle": "/play/ox-idle.webp",
+          "walk": "/play/ox-walk.webp",
+          "run": "/play/ox-run.webp",
+          "jump": "/play/ox-jump.webp"
+        },
+        "actions": [
+          "idle",
+          "walk",
+          "run",
+          "jump"
+        ]
+      }
+    }
+  ],
+  "enemies": {
+    "ast87216": {
+      "strips": {
+        "idle": {
+          "url": "/play/ast87216-idle.webp",
+          "frames": 16,
+          "width": 288,
+          "height": 288,
+          "fps": 12,
+          "engine": "ai-video"
+        },
+        "attack": {
+          "url": "/play/ast87216-attack.webp",
+          "frames": 16,
+          "width": 288,
+          "height": 288,
+          "fps": 12,
+          "engine": "ai-video"
+        }
+      },
+      "previews": {
+        "idle": "/play/ast87216-idle.webp",
+        "attack": "/play/ast87216-attack.webp"
+      },
+      "actions": [
+        "idle",
+        "attack"
+      ]
+    },
+    "ast13614": {
+      "strips": {
+        "idle": {
+          "url": "/play/ast13614-idle.webp",
+          "frames": 16,
+          "width": 288,
+          "height": 288,
+          "fps": 12,
+          "engine": "ai-video"
+        },
+        "attack": {
+          "url": "/play/ast13614-attack.webp",
+          "frames": 16,
+          "width": 288,
+          "height": 288,
+          "fps": 12,
+          "engine": "ai-video"
+        }
+      },
+      "previews": {
+        "idle": "/play/ast13614-idle.webp",
+        "attack": "/play/ast13614-attack.webp"
+      },
+      "actions": [
+        "idle",
+        "attack"
+      ]
+    },
+    "ast45966": {
+      "strips": {
+        "idle": {
+          "url": "/play/ast45966-idle.webp",
+          "frames": 16,
+          "width": 288,
+          "height": 288,
+          "fps": 12,
+          "engine": "ai-video"
+        },
+        "attack": {
+          "url": "/play/ast45966-attack.webp",
+          "frames": 16,
+          "width": 288,
+          "height": 288,
+          "fps": 12,
+          "engine": "ai-video"
+        }
+      },
+      "previews": {
+        "idle": "/play/ast45966-idle.webp",
+        "attack": "/play/ast45966-attack.webp"
+      },
+      "actions": [
+        "idle",
+        "attack"
+      ]
+    },
+    "ast49215": {
+      "strips": {
+        "idle": {
+          "url": "/play/ast49215-idle.webp",
+          "frames": 16,
+          "width": 288,
+          "height": 288,
+          "fps": 12,
+          "engine": "ai-video"
+        },
+        "attack": {
+          "url": "/play/ast49215-attack.webp",
+          "frames": 16,
+          "width": 288,
+          "height": 288,
+          "fps": 12,
+          "engine": "ai-video"
+        }
+      },
+      "previews": {
+        "idle": "/play/ast49215-idle.webp",
+        "attack": "/play/ast49215-attack.webp"
+      },
+      "actions": [
+        "idle",
+        "attack"
+      ]
+    },
+    "ast87416": {
+      "strips": {
+        "idle": {
+          "url": "/play/ast87416-idle.webp",
+          "frames": 16,
+          "width": 288,
+          "height": 288,
+          "fps": 12,
+          "engine": "ai-video"
+        },
+        "attack": {
+          "url": "/play/ast87416-attack.webp",
+          "frames": 16,
+          "width": 288,
+          "height": 288,
+          "fps": 12,
+          "engine": "ai-video"
+        }
+      },
+      "previews": {
+        "idle": "/play/ast87416-idle.webp",
+        "attack": "/play/ast87416-attack.webp"
+      },
+      "actions": [
+        "idle",
+        "attack"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_785c07aa29a2",
+      "title": "幽暗虫国",
+      "status": "ready",
+      "schema_version": 1,
+      "created_at": 1793416206.296245,
+      "updated_at": 1793432223.6289442,
+      "error": null,
+      "prompt": "",
+      "generation": {
+        "stage": "ready",
+        "attempts": 1,
+        "duration_ms": 41669,
+        "warnings": []
+      },
+      "gameplay": {
+        "type": "parkour",
+        "difficulty": "normal",
+        "length": "medium",
+        "features": [
+          "gaps",
+          "rising_platforms",
+          "long_jumps"
+        ],
+        "level": {
+          "seed": "539844500",
+          "width": 4748,
+          "groundY": 348,
+          "spawnX": 120,
+          "goalX": 4648,
+          "platforms": [
+            {
+              "x": 0,
+              "y": 348,
+              "width": 500,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 642,
+              "y": 348,
+              "width": 318,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 1081,
+              "y": 348,
+              "width": 450,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 1672,
+              "y": 348,
+              "width": 391,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 2205,
+              "y": 348,
+              "width": 366,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 2696,
+              "y": 282,
+              "width": 428,
+              "height": 18,
+              "kind": "floating"
+            },
+            {
+              "x": 3227,
+              "y": 231,
+              "width": 382,
+              "height": 18,
+              "kind": "floating"
+            },
+            {
+              "x": 3751,
+              "y": 231,
+              "width": 335,
+              "height": 18,
+              "kind": "floating"
+            },
+            {
+              "x": 4228,
+              "y": 231,
+              "width": 520,
+              "height": 18,
+              "kind": "floating"
+            }
+          ],
+          "coins": [
+            {
+              "id": "c1",
+              "x": 571,
+              "y": 286
+            },
+            {
+              "id": "c2",
+              "x": 756,
+              "y": 310
+            },
+            {
+              "id": "c3",
+              "x": 852,
+              "y": 310
+            },
+            {
+              "id": "c4",
+              "x": 1020,
+              "y": 286
+            },
+            {
+              "id": "c5",
+              "x": 1243,
+              "y": 310
+            },
+            {
+              "id": "c6",
+              "x": 1378,
+              "y": 310
+            },
+            {
+              "id": "c7",
+              "x": 1602,
+              "y": 286
+            },
+            {
+              "id": "c8",
+              "x": 1813,
+              "y": 310
+            },
+            {
+              "id": "c9",
+              "x": 1930,
+              "y": 310
+            },
+            {
+              "id": "c10",
+              "x": 2134,
+              "y": 286
+            },
+            {
+              "id": "c11",
+              "x": 2337,
+              "y": 310
+            },
+            {
+              "id": "c12",
+              "x": 2447,
+              "y": 310
+            },
+            {
+              "id": "c13",
+              "x": 2634,
+              "y": 220
+            },
+            {
+              "id": "c14",
+              "x": 2850,
+              "y": 244
+            },
+            {
+              "id": "c15",
+              "x": 2978,
+              "y": 244
+            },
+            {
+              "id": "c16",
+              "x": 3365,
+              "y": 193
+            },
+            {
+              "id": "c17",
+              "x": 3479,
+              "y": 193
+            },
+            {
+              "id": "c18",
+              "x": 3680,
+              "y": 169
+            },
+            {
+              "id": "c19",
+              "x": 3872,
+              "y": 193
+            },
+            {
+              "id": "c20",
+              "x": 3972,
+              "y": 193
+            }
+          ]
+        }
+      },
+      "theme": {
+        "summary": "神秘寂静",
+        "palette": {
+          "skyTop": "#2A3B59",
+          "skyBottom": "#1A2A4A",
+          "ground": "#3D2E2F",
+          "floating": "#4A8F9F",
+          "accent": "#7FD8FF"
+        },
+        "background_url": "/play/scene_785c07aa29a2_0.webp",
+        "background_urls": [
+          "/play/scene_785c07aa29a2_0.webp",
+          "/play/scene_785c07aa29a2_1.webp",
+          "/play/scene_785c07aa29a2_2.webp",
+          "/play/scene_785c07aa29a2_3.webp",
+          "/play/scene_785c07aa29a2_4.webp"
+        ]
+      },
+      "intent": {
+        "title": "幽暗虫国",
+        "summary": "神秘寂静",
+        "environment": "forest",
+        "difficulty": "normal",
+        "length": "medium",
+        "features": [
+          "gaps",
+          "rising_platforms",
+          "long_jumps"
+        ],
+        "palette": {
+          "skyTop": "#2A3B59",
+          "skyBottom": "#1A2A4A",
+          "ground": "#3D2E2F",
+          "floating": "#4A8F9F",
+          "accent": "#7FD8FF"
+        }
+      }
+    },
+    {
+      "id": "scene_f9b23b9260c4",
+      "title": "幽暗地下城",
+      "status": "ready",
+      "schema_version": 1,
+      "created_at": 1793431346.182115,
+      "updated_at": 1793431400.0591662,
+      "error": null,
+      "prompt": "",
+      "generation": {
+        "stage": "ready",
+        "attempts": 1,
+        "duration_ms": 53877,
+        "warnings": []
+      },
+      "gameplay": {
+        "type": "parkour",
+        "difficulty": "hard",
+        "length": "medium",
+        "features": [
+          "gaps",
+          "rising_platforms",
+          "long_jumps"
+        ],
+        "level": {
+          "seed": "131659100",
+          "width": 4966,
+          "groundY": 348,
+          "spawnX": 120,
+          "goalX": 4866,
+          "platforms": [
+            {
+              "x": 0,
+              "y": 348,
+              "width": 500,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 633,
+              "y": 348,
+              "width": 364,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 1105,
+              "y": 348,
+              "width": 510,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 1780,
+              "y": 348,
+              "width": 465,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 2415,
+              "y": 348,
+              "width": 366,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 2951,
+              "y": 348,
+              "width": 301,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 3384,
+              "y": 348,
+              "width": 411,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 3965,
+              "y": 348,
+              "width": 329,
+              "height": 72,
+              "kind": "ground"
+            },
+            {
+              "x": 4446,
+              "y": 286,
+              "width": 520,
+              "height": 18,
+              "kind": "floating"
+            }
+          ],
+          "coins": [
+            {
+              "id": "c1",
+              "x": 566,
+              "y": 286
+            },
+            {
+              "id": "c2",
+              "x": 764,
+              "y": 310
+            },
+            {
+              "id": "c3",
+              "x": 873,
+              "y": 310
+            },
+            {
+              "id": "c4",
+              "x": 1289,
+              "y": 310
+            },
+            {
+              "id": "c5",
+              "x": 1442,
+              "y": 310
+            },
+            {
+              "id": "c6",
+              "x": 1698,
+              "y": 286
+            },
+            {
+              "id": "c7",
+              "x": 1947,
+              "y": 310
+            },
+            {
+              "id": "c8",
+              "x": 2087,
+              "y": 310
+            },
+            {
+              "id": "c9",
+              "x": 2330,
+              "y": 286
+            },
+            {
+              "id": "c10",
+              "x": 2547,
+              "y": 310
+            },
+            {
+              "id": "c11",
+              "x": 2657,
+              "y": 310
+            },
+            {
+              "id": "c12",
+              "x": 2866,
+              "y": 286
+            },
+            {
+              "id": "c13",
+              "x": 3059,
+              "y": 310
+            },
+            {
+              "id": "c14",
+              "x": 3150,
+              "y": 310
+            },
+            {
+              "id": "c15",
+              "x": 3318,
+              "y": 286
+            },
+            {
+              "id": "c16",
+              "x": 3532,
+              "y": 310
+            },
+            {
+              "id": "c17",
+              "x": 3655,
+              "y": 310
+            },
+            {
+              "id": "c18",
+              "x": 3880,
+              "y": 286
+            },
+            {
+              "id": "c19",
+              "x": 4083,
+              "y": 310
+            },
+            {
+              "id": "c20",
+              "x": 4182,
+              "y": 310
+            }
+          ]
+        }
+      },
+      "theme": {
+        "summary": "阴森潮湿的遗迹氛围",
+        "palette": {
+          "skyTop": "#3a2c2a",
+          "skyBottom": "#2d1f1e",
+          "ground": "#4a3f3d",
+          "floating": "#2e3b3a",
+          "accent": "#b85a2a"
+        },
+        "background_url": "/play/scene_f9b23b9260c4_0.webp",
+        "background_urls": [
+          "/play/scene_f9b23b9260c4_0.webp",
+          "/play/scene_f9b23b9260c4_1.webp",
+          "/play/scene_f9b23b9260c4_2.webp",
+          "/play/scene_f9b23b9260c4_3.webp",
+          "/play/scene_f9b23b9260c4_4.webp"
+        ]
+      },
+      "intent": {
+        "title": "幽暗地下城",
+        "summary": "阴森潮湿的遗迹氛围",
+        "environment": "castle",
+        "difficulty": "hard",
+        "length": "medium",
+        "features": [
+          "gaps",
+          "rising_platforms",
+          "long_jumps"
+        ],
+        "palette": {
+          "skyTop": "#3a2c2a",
+          "skyBottom": "#2d1f1e",
+          "ground": "#4a3f3d",
+          "floating": "#2e3b3a",
+          "accent": "#b85a2a"
+        }
+      }
+    },
+    {
+      "id": "scene_5dacaef2f50f",
+      "title": "幽光蘑菇森林",
+      "status": "ready",
+      "schema_version": 1,
+      "created_at": 1793613283.8707843,
+      "updated_at": 1793618822.762679,
+      "error": null,
+      "prompt": "",
+      "generation": {
+        "stage": "ready",
+        "attempts": 1,
+        "duration_ms": 42580,
+        "warnings": []
+      },
+      "gameplay": {
+        "type": "pve",
+        "difficulty": "hard",
+        "length": "medium",
+        "features": [
+          "gaps",
+          "floating_platforms"
+        ],
+        "campaign": {
+          "schema_version": 2,
+          "seed": "930442992",
+          "stages": [
+            {
+              "id": "stage_1",
+              "kind": "minion",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 1 关 · 前哨清剿",
+              "background_url": "/play/scene_5dacaef2f50f_0.webp",
+              "enemies": [
+                {
+                  "id": "stage_1_enemy_1",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 429,
+                  "y": 244,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_2",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 662,
+                  "y": 253,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_3",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 966,
+                  "y": 241,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_4",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 410,
+                  "y": 349,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                }
+              ]
+            },
+            {
+              "id": "stage_2",
+              "kind": "minion",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 2 关 · 纵深围猎",
+              "background_url": "/play/scene_5dacaef2f50f_1.webp",
+              "enemies": [
+                {
+                  "id": "stage_2_enemy_1",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 416,
+                  "y": 239,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_2",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 732,
+                  "y": 255,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_3",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 979,
+                  "y": 243,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_4",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 408,
+                  "y": 348,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_5",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 689,
+                  "y": 365,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_6",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 1012,
+                  "y": 386,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                }
+              ]
+            },
+            {
+              "id": "stage_3",
+              "kind": "boss",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 3 关 · 守关战 · 腐心菌王",
+              "background_url": "/play/scene_5dacaef2f50f_2.webp",
+              "enemies": [
+                {
+                  "id": "stage_3_boss",
+                  "profile_id": "pve_70019aa057",
+                  "asset_id": "ast87416",
+                  "name": "腐心菌王",
+                  "kind": "boss",
+                  "x": 700,
+                  "y": 319,
+                  "behavior": "chaser",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored"
+                  ],
+                  "max_hp": 24,
+                  "speed": 44,
+                  "damage": 2,
+                  "attack_interval": 1.4,
+                  "display_height": 224
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "theme": {
+        "summary": "诡秘幽邃",
+        "palette": {
+          "skyTop": "#1a3a2a",
+          "skyBottom": "#0d2015",
+          "ground": "#152a10",
+          "floating": "#2d5a30",
+          "accent": "#40ff80"
+        },
+        "background_url": "/play/scene_5dacaef2f50f_0.webp",
+        "background_urls": [
+          "/play/scene_5dacaef2f50f_0.webp",
+          "/play/scene_5dacaef2f50f_1.webp",
+          "/play/scene_5dacaef2f50f_2.webp"
+        ]
+      },
+      "intent": {
+        "title": "幽光蘑菇森林",
+        "summary": "诡秘幽邃",
+        "environment": "forest",
+        "difficulty": "hard",
+        "length": "medium",
+        "features": [
+          "gaps",
+          "floating_platforms"
+        ],
+        "palette": {
+          "skyTop": "#1a3a2a",
+          "skyBottom": "#0d2015",
+          "ground": "#152a10",
+          "floating": "#2d5a30",
+          "accent": "#40ff80"
+        }
+      }
+    },
+    {
+      "id": "scene_afdf1a061dd4",
+      "title": "熔岩深处的赤铁要塞",
+      "status": "ready",
+      "schema_version": 1,
+      "created_at": 1793613536.7994096,
+      "updated_at": 1793613546.351933,
+      "error": null,
+      "prompt": "",
+      "generation": {
+        "stage": "ready",
+        "attempts": 1,
+        "duration_ms": 9553,
+        "warnings": []
+      },
+      "gameplay": {
+        "type": "pve",
+        "difficulty": "hard",
+        "length": "medium",
+        "features": [
+          "gaps",
+          "rising_platforms",
+          "floating_platforms"
+        ],
+        "campaign": {
+          "schema_version": 2,
+          "seed": "541279528",
+          "stages": [
+            {
+              "id": "stage_1",
+              "kind": "minion",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 1 关 · 前哨清剿",
+              "background_url": "/play/scene_afdf1a061dd4_0.webp",
+              "enemies": [
+                {
+                  "id": "stage_1_enemy_1",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 399,
+                  "y": 247,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_2",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 734,
+                  "y": 266,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_3",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 1019,
+                  "y": 267,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_4",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 456,
+                  "y": 371,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                }
+              ]
+            },
+            {
+              "id": "stage_2",
+              "kind": "minion",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 2 关 · 纵深围猎",
+              "background_url": "/play/scene_afdf1a061dd4_1.webp",
+              "enemies": [
+                {
+                  "id": "stage_2_enemy_1",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 423,
+                  "y": 267,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_2",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 731,
+                  "y": 235,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_3",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 988,
+                  "y": 223,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_4",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 389,
+                  "y": 359,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_5",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 687,
+                  "y": 342,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_6",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 1000,
+                  "y": 357,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                }
+              ]
+            },
+            {
+              "id": "stage_3",
+              "kind": "boss",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 3 关 · 守关战 · 熔岩构装巨兽",
+              "background_url": "/play/scene_afdf1a061dd4_2.webp",
+              "enemies": [
+                {
+                  "id": "stage_3_boss",
+                  "profile_id": "pve_9134e2adb8",
+                  "asset_id": "ast13614",
+                  "name": "熔岩构装巨兽",
+                  "kind": "boss",
+                  "x": 700,
+                  "y": 319,
+                  "behavior": "charger",
+                  "element": "fire",
+                  "projectile_color": "#ff9b62",
+                  "tags": [
+                    "construct",
+                    "fire",
+                    "armored"
+                  ],
+                  "max_hp": 24,
+                  "speed": 62,
+                  "damage": 2,
+                  "attack_interval": 1.1,
+                  "display_height": 224
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "theme": {
+        "summary": "灼热压迫与工业锈蚀的压迫感",
+        "palette": {
+          "skyTop": "#FF4500",
+          "skyBottom": "#8B0000",
+          "ground": "#2F2F2F",
+          "floating": "#A52A2A",
+          "accent": "#B22222"
+        },
+        "background_url": "/play/scene_afdf1a061dd4_0.webp",
+        "background_urls": [
+          "/play/scene_afdf1a061dd4_0.webp",
+          "/play/scene_afdf1a061dd4_1.webp",
+          "/play/scene_afdf1a061dd4_2.webp"
+        ]
+      },
+      "intent": {
+        "title": "熔岩深处的赤铁要塞",
+        "summary": "灼热压迫与工业锈蚀的压迫感",
+        "environment": "lava",
+        "difficulty": "hard",
+        "length": "medium",
+        "features": [
+          "gaps",
+          "rising_platforms",
+          "floating_platforms"
+        ],
+        "palette": {
+          "skyTop": "#FF4500",
+          "skyBottom": "#8B0000",
+          "ground": "#2F2F2F",
+          "floating": "#A52A2A",
+          "accent": "#B22222"
+        }
+      }
+    },
+    {
+      "id": "scene_1c1ad3a8f32c",
+      "title": "腐朽虫巢",
+      "status": "ready",
+      "schema_version": 1,
+      "created_at": 1793664838.282392,
+      "updated_at": 1793664877.4237893,
+      "error": null,
+      "prompt": "",
+      "generation": {
+        "stage": "ready",
+        "attempts": 1,
+        "duration_ms": 39141,
+        "warnings": []
+      },
+      "gameplay": {
+        "type": "pve",
+        "difficulty": "hard",
+        "length": "medium",
+        "features": [
+          "gaps",
+          "floating_platforms"
+        ],
+        "campaign": {
+          "schema_version": 2,
+          "seed": "1308732556",
+          "stages": [
+            {
+              "id": "stage_1",
+              "kind": "minion",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 1 关 · 前哨清剿",
+              "background_url": "/play/scene_1c1ad3a8f32c_0.webp",
+              "enemies": [
+                {
+                  "id": "stage_1_enemy_1",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 448,
+                  "y": 237,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_2",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 682,
+                  "y": 243,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_3",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 1017,
+                  "y": 252,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_4",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 416,
+                  "y": 384,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                }
+              ]
+            },
+            {
+              "id": "stage_2",
+              "kind": "minion",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 2 关 · 纵深围猎",
+              "background_url": "/play/scene_1c1ad3a8f32c_1.webp",
+              "enemies": [
+                {
+                  "id": "stage_2_enemy_1",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 423,
+                  "y": 233,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_2",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 693,
+                  "y": 243,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_3",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 996,
+                  "y": 257,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_4",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 449,
+                  "y": 354,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_5",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 668,
+                  "y": 365,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_6",
+                  "profile_id": "pve_f57217e5c7",
+                  "asset_id": "ast49215",
+                  "name": "菌伞射手",
+                  "kind": "minion",
+                  "x": 985,
+                  "y": 354,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "armored",
+                    "toxic"
+                  ],
+                  "max_hp": 3,
+                  "speed": 62,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                }
+              ]
+            },
+            {
+              "id": "stage_3",
+              "kind": "boss",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 3 关 · 守关战 · 熔岩构装巨兽",
+              "background_url": "/play/scene_1c1ad3a8f32c_2.webp",
+              "enemies": [
+                {
+                  "id": "stage_3_boss",
+                  "profile_id": "pve_9134e2adb8",
+                  "asset_id": "ast13614",
+                  "name": "熔岩构装巨兽",
+                  "kind": "boss",
+                  "x": 700,
+                  "y": 319,
+                  "behavior": "charger",
+                  "element": "fire",
+                  "projectile_color": "#ff9b62",
+                  "tags": [
+                    "construct",
+                    "fire",
+                    "armored"
+                  ],
+                  "max_hp": 24,
+                  "speed": 62,
+                  "damage": 2,
+                  "attack_interval": 1.1,
+                  "display_height": 224
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "theme": {
+        "summary": "压抑衰败",
+        "palette": {
+          "skyTop": "#A0B0C0",
+          "skyBottom": "#808090",
+          "ground": "#D0D0D0",
+          "floating": "#909090",
+          "accent": "#504040"
+        },
+        "background_url": "/play/scene_1c1ad3a8f32c_0.webp",
+        "background_urls": [
+          "/play/scene_1c1ad3a8f32c_0.webp",
+          "/play/scene_1c1ad3a8f32c_1.webp",
+          "/play/scene_1c1ad3a8f32c_2.webp"
+        ]
+      },
+      "intent": {
+        "title": "腐朽虫巢",
+        "summary": "压抑衰败",
+        "environment": "castle",
+        "difficulty": "hard",
+        "length": "medium",
+        "features": [
+          "gaps",
+          "floating_platforms"
+        ],
+        "palette": {
+          "skyTop": "#A0B0C0",
+          "skyBottom": "#808090",
+          "ground": "#D0D0D0",
+          "floating": "#909090",
+          "accent": "#504040"
+        }
+      }
+    },
+    {
+      "id": "scene_1726411e6245",
+      "title": "月光浮城",
+      "status": "ready",
+      "schema_version": 1,
+      "created_at": 1793751713.0010061,
+      "updated_at": 1793751752.4325812,
+      "error": null,
+      "prompt": "",
+      "generation": {
+        "stage": "ready",
+        "attempts": 1,
+        "duration_ms": 39432,
+        "warnings": []
+      },
+      "gameplay": {
+        "type": "pve",
+        "difficulty": "normal",
+        "length": "medium",
+        "features": [
+          "rising_platforms",
+          "long_jumps",
+          "floating_platforms"
+        ],
+        "campaign": {
+          "schema_version": 2,
+          "seed": "609154916",
+          "stages": [
+            {
+              "id": "stage_1",
+              "kind": "minion",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 1 关 · 前哨清剿",
+              "background_url": "/play/scene_1726411e6245_0.webp",
+              "enemies": [
+                {
+                  "id": "stage_1_enemy_1",
+                  "profile_id": "pve_fc5befd848",
+                  "asset_id": "ast45966",
+                  "name": "感染虫仆",
+                  "kind": "minion",
+                  "x": 448,
+                  "y": 258,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "toxic",
+                    "beast"
+                  ],
+                  "max_hp": 4,
+                  "speed": 76,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_2",
+                  "profile_id": "pve_fc5befd848",
+                  "asset_id": "ast45966",
+                  "name": "感染虫仆",
+                  "kind": "minion",
+                  "x": 689,
+                  "y": 233,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "toxic",
+                    "beast"
+                  ],
+                  "max_hp": 4,
+                  "speed": 76,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_3",
+                  "profile_id": "pve_fc5befd848",
+                  "asset_id": "ast45966",
+                  "name": "感染虫仆",
+                  "kind": "minion",
+                  "x": 992,
+                  "y": 224,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "toxic",
+                    "beast"
+                  ],
+                  "max_hp": 4,
+                  "speed": 76,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_1_enemy_4",
+                  "profile_id": "pve_fc5befd848",
+                  "asset_id": "ast45966",
+                  "name": "感染虫仆",
+                  "kind": "minion",
+                  "x": 421,
+                  "y": 356,
+                  "behavior": "shooter",
+                  "element": "toxic",
+                  "projectile_color": "#9fe56f",
+                  "tags": [
+                    "ranged",
+                    "toxic",
+                    "beast"
+                  ],
+                  "max_hp": 4,
+                  "speed": 76,
+                  "damage": 1,
+                  "attack_interval": 2.05,
+                  "display_height": 92
+                }
+              ]
+            },
+            {
+              "id": "stage_2",
+              "kind": "minion",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 2 关 · 纵深围猎",
+              "background_url": "/play/scene_1726411e6245_1.webp",
+              "enemies": [
+                {
+                  "id": "stage_2_enemy_1",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 381,
+                  "y": 233,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_2",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 664,
+                  "y": 263,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_3",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 946,
+                  "y": 222,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_4",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 454,
+                  "y": 351,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_5",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 728,
+                  "y": 369,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                },
+                {
+                  "id": "stage_2_enemy_6",
+                  "profile_id": "pve_323d6340a6",
+                  "asset_id": "ast87216",
+                  "name": "甲壳冲锋者",
+                  "kind": "minion",
+                  "x": 960,
+                  "y": 343,
+                  "behavior": "charger",
+                  "element": "physical",
+                  "projectile_color": "#e8d49d",
+                  "tags": [
+                    "fast",
+                    "armored",
+                    "beast"
+                  ],
+                  "max_hp": 3,
+                  "speed": 92,
+                  "damage": 1,
+                  "attack_interval": 1.9999999999999998,
+                  "display_height": 92
+                }
+              ]
+            },
+            {
+              "id": "stage_3",
+              "kind": "boss",
+              "arena": {
+                "width": 1400,
+                "depth": 760,
+                "spawn_x": 700,
+                "spawn_y": 608
+              },
+              "title": "第 3 关 · 守关战 · 熔岩构装巨兽",
+              "background_url": "/play/scene_1726411e6245_2.webp",
+              "enemies": [
+                {
+                  "id": "stage_3_boss",
+                  "profile_id": "pve_9134e2adb8",
+                  "asset_id": "ast13614",
+                  "name": "熔岩构装巨兽",
+                  "kind": "boss",
+                  "x": 700,
+                  "y": 319,
+                  "behavior": "charger",
+                  "element": "fire",
+                  "projectile_color": "#ff9b62",
+                  "tags": [
+                    "construct",
+                    "fire",
+                    "armored"
+                  ],
+                  "max_hp": 24,
+                  "speed": 62,
+                  "damage": 2,
+                  "attack_interval": 1.1,
+                  "display_height": 224
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "theme": {
+        "summary": "静谧神秘",
+        "palette": {
+          "skyTop": "#8A9BFF",
+          "skyBottom": "#4A5568",
+          "ground": "#2D3748",
+          "floating": "#E2E8F0",
+          "accent": "#6366F1"
+        },
+        "background_url": "/play/scene_1726411e6245_0.webp",
+        "background_urls": [
+          "/play/scene_1726411e6245_0.webp",
+          "/play/scene_1726411e6245_1.webp",
+          "/play/scene_1726411e6245_2.webp"
+        ]
+      },
+      "intent": {
+        "title": "月光浮城",
+        "summary": "静谧神秘",
+        "environment": "castle",
+        "difficulty": "normal",
+        "length": "medium",
+        "features": [
+          "rising_platforms",
+          "long_jumps",
+          "floating_platforms"
+        ],
+        "palette": {
+          "skyTop": "#8A9BFF",
+          "skyBottom": "#4A5568",
+          "ground": "#2D3748",
+          "floating": "#E2E8F0",
+          "accent": "#6366F1"
+        }
+      }
+    }
+  ]
+}
