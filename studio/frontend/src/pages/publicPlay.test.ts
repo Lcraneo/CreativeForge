@@ -8,7 +8,7 @@ import catalog from "./publicPlay.json";
 
 describe("public play package", () => {
   it("ships exactly the linked media for the approved cast and scenes", () => {
-    expect(catalog.players.map((p) => p.id)).toEqual(["night", "sword", "ox"]);
+    expect(catalog.players.map((p) => p.id)).toEqual(["night", "sword"]);
     expect(Object.keys(catalog.enemies).sort()).toEqual([
       "ast13614",
       "ast45966",

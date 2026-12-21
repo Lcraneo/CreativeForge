@@ -153,10 +153,9 @@ examples/  games/      示例和浏览器演示
 
 ## 关于本仓库
 
-公开试玩版提供三个可选角色、两个跑酷场景和四个三关战役。角色动作与背景位于
+公开试玩版提供两个可选角色、两个跑酷场景和四个三关战役。角色动作与背景位于
 `studio/frontend/public/play/`，关卡和资源索引位于 `studio/frontend/src/pages/publicPlay.json`。
 线上使用与工作台相同的跑酷和战斗逻辑。试玩无需后端，也不开放生成或编辑功能。
-“牛来”没有独立的跑酷攻击动作，仍可在战斗关卡射击。
 
 GitHub 的 `main` 分支发布到 `main.creativeforge.pages.dev`。其他站点可在构建时设置
 `VITE_PUBLIC_PLAY=true` 并将前端路由回退至 `index.html`。本地默认运行完整工作台，

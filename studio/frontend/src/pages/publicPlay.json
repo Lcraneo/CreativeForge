@@ -125,59 +125,6 @@
           "attack"
         ]
       }
-    },
-    {
-      "id": "ox",
-      "name": "牛来",
-      "portrait": "/play/ox.webp",
-      "motion": {
-        "strips": {
-          "idle": {
-            "url": "/play/ox-idle.webp",
-            "frames": 16,
-            "width": 256,
-            "height": 199,
-            "fps": 16,
-            "engine": "sprite"
-          },
-          "walk": {
-            "url": "/play/ox-walk.webp",
-            "frames": 16,
-            "width": 256,
-            "height": 198,
-            "fps": 16,
-            "engine": "sprite"
-          },
-          "run": {
-            "url": "/play/ox-run.webp",
-            "frames": 16,
-            "width": 256,
-            "height": 214,
-            "fps": 16,
-            "engine": "sprite"
-          },
-          "jump": {
-            "url": "/play/ox-jump.webp",
-            "frames": 16,
-            "width": 256,
-            "height": 238,
-            "fps": 16,
-            "engine": "sprite"
-          }
-        },
-        "previews": {
-          "idle": "/play/ox-idle.webp",
-          "walk": "/play/ox-walk.webp",
-          "run": "/play/ox-run.webp",
-          "jump": "/play/ox-jump.webp"
-        },
-        "actions": [
-          "idle",
-          "walk",
-          "run",
-          "jump"
-        ]
-      }
     }
   ],
   "enemies": {
