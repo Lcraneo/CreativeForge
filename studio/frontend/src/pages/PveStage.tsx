@@ -4,7 +4,8 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { api, backendUrl } from "../api/client";
 import { Icon } from "../components/icons";
 import { TouchButton, TouchControlsLayer, TouchJoystick, useTouchControls } from "../components/TouchControls";
-import type { Trial } from "./PublicPlay";
+import { trialFor, type Trial } from "../lib/playCatalog";
+import { usePlaytestPeople } from "./playtest/usePlaytestPeople";
 import { SelectedAssetBoundary } from "../components/SelectedAssetBoundary";
 import {
   Badge,
@@ -98,13 +99,14 @@ export default function PveStage() {
         <PveContent
           key={`${sceneId ?? "no-scene"}:${asset?.id ?? "unselected"}`}
           selected={asset}
+          trial={trialFor("pve", params)}
         />
       )}
     </SelectedAssetBoundary>
   );
 }
 
-export function PveContent({ selected, trial }: {
+function PveContent({ selected, trial }: {
   selected: Pick<CreativeAsset, "id" | "name"> | null;
   trial?: Trial;
 }) {
@@ -157,11 +159,7 @@ export function PveContent({ selected, trial }: {
     [campaign],
   );
 
-  const history = useQuery({
-    queryKey: ["pve-people"],
-    queryFn: () => api.listHistory({ kind: "character", limit: 12 }),
-    enabled: !trial && pickerOpen,
-  });
+  const { people, loading: peopleLoading } = usePlaytestPeople(pickerOpen);
   const enemyRoster = useQuery({
     queryKey: ["pve-enemies"],
     queryFn: () => api.listPveEnemies(),
@@ -191,16 +189,6 @@ export function PveContent({ selected, trial }: {
       });
     },
   });
-  const people = useMemo(
-    () =>
-      (history.data?.records ?? []).filter(
-        (record) =>
-          record.asset_id &&
-          !record.asset?.pve_enemy &&
-          (record.image?.url || (record.asset ?? {}).image?.url),
-      ),
-    [history.data],
-  );
 
   const playerPreviews = useQuery({
     queryKey: ["pve-player-previews", selected?.id],
@@ -371,7 +359,7 @@ export function PveContent({ selected, trial }: {
   }
 
   useEffect(() => {
-    if (!campaign || !selected || !assetsReady) return;
+    if (!campaign || !selected || !assetsReady || pickerOpen) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     let frame = 0;
@@ -398,7 +386,7 @@ export function PveContent({ selected, trial }: {
     };
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
-  }, [assetsReady, campaign, reduceMotion, renderAssets, scene?.theme.palette, selected]);
+  }, [assetsReady, campaign, pickerOpen, reduceMotion, renderAssets, scene?.theme.palette, selected]);
 
   useEffect(() => {
     const onDown = (event: KeyboardEvent) => {
@@ -625,6 +613,11 @@ export function PveContent({ selected, trial }: {
             <Badge tone="success" icon="zap">
               PVE · {difficultyLabel(scene.gameplay.difficulty)}
             </Badge>
+            {trial && (
+              <Button variant="secondary" size="sm" icon="grid" onClick={() => navigate("/scenes?asset=" + selected?.id)}>
+                更换场景
+              </Button>
+            )}
             <Badge tone={selected ? "primary" : "neutral"} icon="cube">
               {selected ? `出战角色 · ${selected.name || selected.id}` : "未选择人物"}
             </Badge>
@@ -856,9 +849,9 @@ export function PveContent({ selected, trial }: {
               <Button variant="primary" size="sm" icon="refresh" onClick={restartCampaign}>
                 重新开始战役
               </Button>
-              {!trial && <Button variant="secondary" size="sm" icon="cube" onClick={() => setPickerOpen(true)}>
+              <Button variant="secondary" size="sm" icon="cube" onClick={() => setPickerOpen(true)}>
                 更换出战角色
-              </Button>}
+              </Button>
               <span className="text-[11px] text-ink-4 pointer-coarse:hidden">
                 WASD / 方向键八向移动 · Shift 奔跑 · 空格跳跃 · F / J 单发攻击 · Q / E 上下瞄准 · K 防御 · L 闪避 · P 暂停 · Enter 进入下一关
               </span>
@@ -929,7 +922,7 @@ export function PveContent({ selected, trial }: {
 
       <PlaytestCharacterPicker
         open={pickerOpen}
-        loading={history.isLoading}
+        loading={peopleLoading}
         people={people}
         selectedId={selected?.id}
         onClose={() => setPickerOpen(false)}

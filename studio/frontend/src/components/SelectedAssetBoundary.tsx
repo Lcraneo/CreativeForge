@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { api } from "../api/client";
+import { bundledPlay, playerFor } from "../lib/playCatalog";
 import { assetLoadError } from "../stores/assetStore";
 import type { CreativeAsset } from "../types";
 import { AssetLoadFeedback } from "./AssetLoadState";
@@ -10,7 +11,7 @@ import { AssetLoadFeedback } from "./AssetLoadState";
 export function SelectedAssetBoundary({
   children,
 }: {
-  children: (asset: CreativeAsset | null) => ReactNode;
+  children: (asset: Pick<CreativeAsset, "id" | "name"> | null) => ReactNode;
 }) {
   const [params] = useSearchParams();
   const id = params.get("asset");
@@ -21,10 +22,11 @@ export function SelectedAssetBoundary({
       if (asset.id !== id) throw new Error("asset ID mismatch");
       return asset;
     },
-    enabled: Boolean(id),
+    enabled: !bundledPlay && Boolean(id),
     retry: false,
     staleTime: 30_000,
   });
+  if (bundledPlay) return children(playerFor(id));
   if (id && !query.data)
     return (
       <div className="mx-auto w-full max-w-[1440px] px-4 py-5 md:px-6">

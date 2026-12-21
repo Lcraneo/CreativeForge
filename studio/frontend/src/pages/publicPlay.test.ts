@@ -4,9 +4,33 @@ import { describe, expect, it } from "vitest";
 import { createPveRuntime } from "../lib/pve";
 import { initialPlayer, stepPlayer } from "../lib/arcade";
 import type { GameScene } from "../types";
+import { playerFor, sceneFor, stageMotion, summarizeScene } from "../lib/playCatalog";
 import catalog from "./publicPlay.json";
 
 describe("public play package", () => {
+  it("binds the default and selected players to their own four stage actions", () => {
+    expect(playerFor(null).id).toBe("night");
+    expect(playerFor("missing").id).toBe("night");
+    for (const id of ["night", "sword"]) {
+      expect(playerFor(id).id).toBe(id);
+      for (const actions of [["idle", "walk"], ["run", "jump"]]) {
+        const motion = stageMotion(id, actions);
+        expect(motion.actions).toEqual(actions);
+        for (const action of actions) {
+          expect(motion.strips?.[action].url).toBe("/play/" + id + "-" + action + ".webp");
+        }
+      }
+    }
+  });
+
+  it("keeps the selected scene and starts each gameplay mode with a compatible scene", () => {
+    for (const scene of catalog.scenes as GameScene[]) {
+      expect(sceneFor(scene.gameplay.type, scene.id).id).toBe(scene.id);
+      expect(summarizeScene(scene).background_url).toBe(scene.theme.background_urls?.[0]);
+      expect(sceneFor(scene.gameplay.type, null).gameplay.type).toBe(scene.gameplay.type);
+    }
+  });
+
   it("ships exactly the linked media for the approved cast and scenes", () => {
     expect(catalog.players.map((p) => p.id)).toEqual(["night", "sword"]);
     expect(Object.keys(catalog.enemies).sort()).toEqual([

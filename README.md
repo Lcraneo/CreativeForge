@@ -1,6 +1,6 @@
 # CreativeForge
 
-> [打开 CreativeForge 在线试玩 ↗](https://main.creativeforge.pages.dev/) · [开发者主页](https://lcraneo.github.io/)
+> [打开 CreativeForge ↗](https://creativeforge.pages.dev/) · [试玩舞台](https://creativeforge.pages.dev/playtest) · [开发者主页](https://lcraneo.github.io/)
 
 
 CreativeForge 是一个面向游戏开发的 AI 资产生产工作台。用户输入自然语言创意，
@@ -157,6 +157,8 @@ examples/  games/      示例和浏览器演示
 `studio/frontend/public/play/`，关卡和资源索引位于 `studio/frontend/src/pages/publicPlay.json`。
 线上使用与工作台相同的跑酷和战斗逻辑。试玩无需后端，也不开放生成或编辑功能。
 
-GitHub 的 `main` 分支发布到 `main.creativeforge.pages.dev`。其他站点可在构建时设置
+正式站由 `deploy/public-demo` 分支发布。打开工作台后，从侧栏进入「试玩舞台」，
+可直接操控黑衣女孩，或在右侧角色栏切换到雾蓝巡游剑士。
+其他站点可在构建时设置
 `VITE_PUBLIC_PLAY=true` 并将前端路由回退至 `index.html`。本地默认运行完整工作台，
 需要按上面的步骤配置后端。请勿提交原始历史、上传目录、模型配置或密钥。
