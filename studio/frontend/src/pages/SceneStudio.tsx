@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { bundledPlay, playerFor, scenes as builtInScenes, summarizeScene } from "../lib/playCatalog";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "../api/client";
 import { Icon } from "../components/icons";
 import {
@@ -50,21 +51,23 @@ const PVE_EXPECTED_BACKGROUNDS = 3;
 
 export default function SceneStudio() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const queryClient = useQueryClient();
   const [prompt, setPrompt] = useState("");
   const [difficulty, setDifficulty] = useState<"easy" | "normal" | "hard">("normal");
   const [gameplay, setGameplay] = useState<"parkour" | "pve">("parkour");
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(bundledPlay ? builtInScenes[0].id : null);
 
   const scenes = useQuery({
     queryKey: ["scenes"],
     queryFn: () => api.listScenes(20),
+    enabled: !bundledPlay,
   });
 
   const active = useQuery({
     queryKey: ["scene", activeId],
     queryFn: ({ signal }) => api.getScene(activeId!, { signal, silent: true }),
-    enabled: Boolean(activeId),
+    enabled: !bundledPlay && Boolean(activeId),
     refetchInterval: (query) =>
       query.state.data?.status === "generating" ? 1200 : false,
   });
@@ -105,7 +108,7 @@ export default function SceneStudio() {
     }
   }, [active.data?.status, queryClient]);
 
-  const scene = active.data ?? null;
+  const scene = bundledPlay ? builtInScenes.find((s) => s.id === activeId) : active.data;
   const generating = create.isPending || scene?.status === "generating";
   const canCreate = prompt.trim().length > 0 && !generating;
 
@@ -129,16 +132,29 @@ export default function SceneStudio() {
       <PageHeader
         overline="Scene Atelier"
         title="场景工坊"
-        description="描述想去的世界，生成可玩的横版跑酷路线，或固定竞技场的 2.5D 三关 PVE 战役。场景完成后选择已有角色，直接进入对应试玩模式。"
+        description={bundledPlay ? "选择场景，带上角色开始跑酷或挑战三关战役。" : "描述想去的世界，生成可玩的横版跑酷路线，或固定竞技场的 2.5D 三关 PVE 战役。场景完成后选择已有角色，直接进入对应试玩模式。"}
         actions={
           <Badge tone="primary" icon="spark">
-            百炼 · 场景策划 + 背景生成
+            {bundledPlay ? "内置场景" : "百炼 · 场景策划 + 背景生成"}
           </Badge>
         }
       />
 
       <div className="grid grid-cols-12 items-start gap-4">
         <div className="col-span-12 lg:col-span-5">
+          {bundledPlay ? (
+            <Card title="选择场景" icon="grid" bodyClassName="grid grid-cols-2 gap-2 p-3">
+              {builtInScenes.map((item) => (
+                <SceneCard
+                  key={item.id}
+                  scene={summarizeScene(item)}
+                  active={item.id === activeId}
+                  onOpen={() => setActiveId(item.id)}
+                  deleting={false}
+                />
+              ))}
+            </Card>
+          ) : (
           <Card title="描述你的关卡" icon="spark" bodyClassName="p-4">
             <label htmlFor="scene-prompt" className="text-[12px] font-medium text-ink-2">
               想进入什么样的世界？
@@ -271,6 +287,7 @@ export default function SceneStudio() {
               </div>
             </div>
           </Card>
+          )}
         </div>
 
         <div className="col-span-12 lg:col-span-7">
@@ -297,7 +314,8 @@ export default function SceneStudio() {
               scene={scene}
               onPlay={() =>
                 navigate(
-                  `/${scene.gameplay.type === "pve" ? "pve" : "arcade"}?scene=${encodeURIComponent(scene.id)}`,
+                  `/${scene.gameplay.type === "pve" ? "pve" : "arcade"}?scene=${encodeURIComponent(scene.id)}` +
+                    (bundledPlay ? "&asset=" + playerFor(params.get("asset")).id : ""),
                 )
               }
               onRetryBackground={() => retryBackground.mutate(scene.id)}
@@ -325,7 +343,7 @@ export default function SceneStudio() {
         </div>
       </div>
 
-      <Card
+      {!bundledPlay && <Card
         title="最近的场景"
         icon="clock"
         bodyClassName="p-3"
@@ -357,7 +375,7 @@ export default function SceneStudio() {
             ))}
           </div>
         )}
-      </Card>
+      </Card>}
     </div>
   );
 }
@@ -538,7 +556,7 @@ function ScenePreview({
             ? legacy
               ? "旧版 PVE 数据，需重新生成"
               : `三关战役可玩 · ${enemyCount} 个敌人`
-            : `路线连通 · 最大间隙 ${scene.gameplay.validation?.max_gap ?? 0}px`}
+            : bundledPlay ? "跑酷关卡" : `路线连通 · 最大间隙 ${scene.gameplay.validation?.max_gap ?? 0}px`}
         </Badge>
       </div>
       {scene.generation.warnings.length > 0 && (
@@ -548,9 +566,9 @@ function ScenePreview({
       )}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Button variant="primary" icon="play" onClick={onPlay} disabled={legacy}>
-          {legacy ? "旧版 PVE，需重新生成" : isPve ? "选择人物进入 PVE" : "选择人物开始闯关"}
+          {bundledPlay ? (isPve ? "进入 PVE" : "开始闯关") : legacy ? "旧版 PVE，需重新生成" : isPve ? "选择人物进入 PVE" : "选择人物开始闯关"}
         </Button>
-        {backgroundUrls.length <
+        {!bundledPlay && backgroundUrls.length <
           (isPve
             ? PVE_EXPECTED_BACKGROUNDS
             : EXPECTED_BACKGROUNDS[scene.gameplay.length ?? "medium"]) && (
@@ -564,14 +582,14 @@ function ScenePreview({
             {isPve ? "补齐三关背景" : "生成连续背景"}
           </Button>
         )}
-        <span className="text-[10.5px] text-ink-4">
+        {!bundledPlay && <span className="text-[10.5px] text-ink-4">
           {scene.generation.chat_model ?? "对话模型"} ·{" "}
           {legacy
             ? "旧版横版数据，不能进入新版 2.5D 运行时"
             : isPve
               ? "三关战役配置已通过检查"
               : "路线已通过可玩性检查"}
-        </span>
+        </span>}
       </div>
     </Card>
   );
@@ -587,7 +605,7 @@ function SceneCard({
   scene: SceneSummary;
   active: boolean;
   onOpen: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
   deleting: boolean;
 }) {
   return (
@@ -634,13 +652,13 @@ function SceneCard({
           </div>
         </div>
       </button>
-      <IconButton
+      {onDelete && <IconButton
         icon="trash"
         label={`删除场景 ${scene.title}`}
         disabled={deleting || scene.status === "generating"}
         onClick={onDelete}
         className="absolute right-2 top-2 z-[2] bg-paper/90 shadow-sm backdrop-blur-sm"
-      />
+      />}
     </div>
   );
 }

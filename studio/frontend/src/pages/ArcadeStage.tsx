@@ -12,6 +12,9 @@ import {
   Text as KonvaText,
 } from "react-konva";
 import { useQuery } from "@tanstack/react-query";
+import { trialFor, type Trial } from "../lib/playCatalog";
+import { usePlaytestPeople } from "./playtest/usePlaytestPeople";
+import { PlaytestCharacterPicker } from "./playtest/PlaytestCharacterPicker";
 import { SelectedAssetBoundary } from "../components/SelectedAssetBoundary";
 import { api } from "../api/client";
 import {
@@ -20,8 +23,6 @@ import {
   Card,
   EmptyState,
   PageHeader,
-  SafeImage,
-  Skeleton,
   cx,
 } from "../components/ui";
 import { Icon } from "../components/icons";
@@ -133,21 +134,26 @@ export default function ArcadeStage() {
         <ArcadeContent
           key={`${asset?.id ?? "unselected"}:${sceneId ?? "classic"}`}
           selected={asset}
+          trial={trialFor("parkour", params)}
         />
       )}
     </SelectedAssetBoundary>
   );
 }
 
-function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
+function ArcadeContent({ selected, trial }: {
+  selected: Pick<CreativeAsset, "id" | "name"> | null;
+  trial?: Trial;
+}) {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const selectedAssetId = selected?.id ?? null;
-  const sceneId = searchParams.get("scene");
+  const sceneId = trial?.scene.id ?? searchParams.get("scene");
   const sceneQuery = useQuery({
     queryKey: ["arcade-scene", sceneId],
     queryFn: ({ signal }) => api.getScene(sceneId!, { signal, silent: true }),
-    enabled: Boolean(sceneId),
+    initialData: trial?.scene,
+    enabled: !trial && Boolean(sceneId),
     retry: false,
   });
   const scene =
@@ -243,26 +249,13 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
     [backgroundImages, stageW],
   );
 
-  const history = useQuery({
-    queryKey: ["arcade-people"],
-    queryFn: () => api.listHistory({ kind: "character", limit: 12 }),
-    enabled: pickerOpen,
-  });
-  const people = useMemo(
-    () =>
-      (history.data?.records ?? []).filter(
-        (record) =>
-          record.asset_id &&
-          !record.asset?.pve_enemy &&
-          (record.image?.url || (record.asset ?? {}).image?.url),
-      ),
-    [history.data],
-  );
+  const { people, loading: peopleLoading } = usePlaytestPeople(pickerOpen);
 
   const previews = useQuery({
     queryKey: ["playtest-previews", selectedAssetId],
     queryFn: () => api.playtestPreviews(selectedAssetId!),
-    enabled: Boolean(selectedAssetId),
+    initialData: trial?.motion,
+    enabled: !trial && Boolean(selectedAssetId),
     // 服务端首帧可能较慢（重新渲染条带），但不再无限重试把页面卡死
     retry: 1,
   });
@@ -396,7 +389,7 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
   // 键盘与触控共用同一触发路径：一次性动作 = 入队/置窗口，持续动作 = 键集合
   function triggerKey(key: string) {
     if (key === "arrowup") jumpQueuedAtRef.current = performance.now();
-    if (key === " ") {
+    if (key === " " && images.attack) {
       // 覆盖窗口按 attack 自己的帧长算，完整播完一套帧再回落
       attackUntilRef.current = performance.now() + clipDurationMs(clips, "attack", ATTACK_TAIL_MS);
     }
@@ -668,6 +661,11 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
                     ? "轻松"
                     : "标准"}
               </Badge>
+            )}
+            {trial && (
+              <Button variant="secondary" size="sm" icon="grid" onClick={() => navigate("/scenes?asset=" + selected?.id)}>
+                更换场景
+              </Button>
             )}
             <Badge tone={selected ? "primary" : "neutral"} icon="zap">
               {selected ? `受检角色 · ${selected.name || selected.id}` : "未选择人物"}
@@ -972,7 +970,7 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
                 }
               >
                 <TouchButton label="跳" tone="primary" onPress={() => triggerKey("arrowup")} />
-                <TouchButton label="攻" onPress={() => triggerKey(" ")} />
+                {images.attack && <TouchButton label="攻" onPress={() => triggerKey(" ")} />}
                 <TouchButton
                   label="跑"
                   onPress={() => holdKey("shift", true)}
@@ -1004,11 +1002,11 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
                       再跑一次
                     </Button>
                     {scene && (
-                      <Button variant="secondary" size="sm" icon="grid" onClick={() => navigate("/scenes")}>
-                        返回场景工坊
+                      <Button variant="secondary" size="sm" icon="grid" onClick={() => navigate(trial ? "/scenes?asset=" + selectedAssetId : "/scenes")}>
+                        {trial ? "更换场景" : "返回场景工坊"}
                       </Button>
                     )}
-                    <Button
+                    {!trial && <Button
                       variant="secondary"
                       size="sm"
                       icon="gauge"
@@ -1017,7 +1015,7 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
                       }
                     >
                       查看资产档案
-                    </Button>
+                    </Button>}
                   </div>
                 </div>
               </div>
@@ -1058,10 +1056,10 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
                 选择受检人物
               </Button>
               <span className="text-[11px] text-ink-4 pointer-coarse:hidden">
-                ← → 移动 · Shift 奔跑 · ↑ 跳跃 · 空格 攻击
+                ← → 移动 · Shift 奔跑 · ↑ 跳跃{images.attack && " · 空格 攻击"}
               </span>
               <span className="hidden text-[11px] text-ink-4 pointer-coarse:inline">
-                触屏操作：左下摇杆移动，右下按钮跳跃 / 攻击 / 奔跑
+                触屏操作：左下摇杆移动，右下按钮跳跃{images.attack && " / 攻击"} / 奔跑
               </span>
             </div>
             <div
@@ -1183,68 +1181,20 @@ function ArcadeContent({ selected }: { selected: CreativeAsset | null }) {
         </div>
       </div>
 
-      {pickerOpen && (
-        <Card
-          title="选择受检人物 · 近期生成"
-          icon="cube"
-          bodyClassName="p-3"
-          right={
-            <Button variant="ghost" size="sm" onClick={() => setPickerOpen(false)}>
-              收起
-            </Button>
-          }
-        >
-          {history.isLoading ? (
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
-              {Array.from({ length: 6 }, (_, index) => (
-                <Skeleton key={index} className="h-[132px] rounded-lg" />
-              ))}
-            </div>
-          ) : people.length === 0 ? (
-            <EmptyState
-              icon="cube"
-              title="还没有可用的人物"
-              description="先去工作台生成一个角色，再回到这里进入关卡检查。"
-              action={
-                <Button variant="primary" size="sm" icon="spark" onClick={() => navigate("/workspace")}>
-                  去工作台生成
-                </Button>
-              }
-            />
-          ) : (
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
-              {people.map((record) => (
-                <button
-                  key={record.id}
-                  onClick={() => {
-                    setSearchParams((previous) => {
-                      const next = new URLSearchParams(previous);
-                      next.set("asset", record.asset_id!);
-                      return next;
-                    });
-                    setPickerOpen(false);
-                  }}
-                  className={cx(
-                    "flex flex-col overflow-hidden rounded-lg border bg-canvas text-left transition-[border-color,box-shadow] duration-(--motion-fast) ease-standard",
-                    selected?.id === record.asset_id
-                      ? "border-primary/60 shadow-e1"
-                      : "border-line-subtle hover:border-line",
-                  )}
-                >
-                  <SafeImage
-                    src={record.image?.url ?? undefined}
-                    alt={String(record.name ?? record.asset_id ?? "")}
-                    className="h-[104px] w-full bg-paper object-contain"
-                  />
-                  <span className="truncate px-2 py-1.5 text-[11px] text-ink-3">
-                    {record.name || record.asset_id}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-        </Card>
-      )}
+      <PlaytestCharacterPicker
+        open={pickerOpen}
+        loading={peopleLoading}
+        people={people}
+        selectedId={selectedAssetId}
+        onClose={() => setPickerOpen(false)}
+        onSelect={(assetId) => {
+          const next = new URLSearchParams(searchParams);
+          next.set("asset", assetId);
+          setSearchParams(next);
+          setPickerOpen(false);
+        }}
+        onGoWorkbench={() => navigate("/workspace")}
+      />
     </div>
   );
 }

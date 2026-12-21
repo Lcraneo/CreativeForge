@@ -11,6 +11,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { bundledPlay } from "../../lib/playCatalog";
+import { usePlaytestPeople } from "./usePlaytestPeople";
 import { api } from "../../api/client";
 import { Badge, Button, Card, KV, PageHeader, SafeImage, Skeleton, cx } from "../../components/ui";
 import { Icon } from "../../components/icons";
@@ -37,26 +39,13 @@ const ACTION_VIEW_BY_ACTION: Record<string, "front" | "side"> = {
   jump: "side",
 };
 
-export function PlaytestContent({ selected }: { selected: CreativeAsset | null }) {
+export function PlaytestContent({ selected }: { selected: Pick<CreativeAsset, "id" | "name"> | null }) {
   const [, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const selectedAssetId = selected?.id ?? null;
   const [pickerOpen, setPickerOpen] = useState(!selected);
 
-  const history = useQuery({
-    queryKey: ["playtest-people"],
-    queryFn: () => api.listHistory({ kind: "character", limit: 12 }),
-  });
-  const people = useMemo(
-    () =>
-      (history.data?.records ?? []).filter(
-        (record) =>
-          record.asset_id &&
-          !record.asset?.pve_enemy &&
-          (record.image?.url || (record.asset ?? {}).image?.url),
-      ),
-    [history.data],
-  );
+  const { people, loading } = usePlaytestPeople();
 
   /* ── 渐进式资源（元数据分批 + 逐张解码 + 失败重试） ─────────────── */
   const assets = usePlaytestAssets(selectedAssetId);
@@ -382,15 +371,21 @@ export function PlaytestContent({ selected }: { selected: CreativeAsset | null }
             <Button variant="secondary" size="sm" icon="cube" onClick={() => setPickerOpen(true)}>
               更换人物
             </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              icon="film"
-              onClick={() => navigate(`/animation?asset=${encodeURIComponent(selectedAssetId ?? "")}`)}
-              disabled={!selectedAssetId}
-            >
-              动画工作台
-            </Button>
+            {bundledPlay ? (
+              <Button variant="secondary" size="sm" icon="grid" onClick={() => navigate("/scenes?asset=" + selectedAssetId)}>
+                选择场景
+              </Button>
+            ) : (
+              <Button
+                variant="secondary"
+                size="sm"
+                icon="film"
+                onClick={() => navigate(`/animation?asset=${encodeURIComponent(selectedAssetId ?? "")}`)}
+                disabled={!selectedAssetId}
+              >
+                动画工作台
+              </Button>
+            )}
           </>
         }
       />
@@ -404,7 +399,7 @@ export function PlaytestContent({ selected }: { selected: CreativeAsset | null }
         <div className="flex flex-wrap items-center gap-2 border-b border-line-subtle bg-surface-1/40 px-3 py-2">
           <span className="text-[12px] font-medium text-ink">{selected?.name ?? "未选择人物"}</span>
           <Badge tone="neutral">
-            {bound
+            {bundledPlay ? "内置动作" : bound
               ? meta.source === "sprite"
                 ? "整身形变"
                 : "骨骼绑定"
@@ -539,7 +534,7 @@ export function PlaytestContent({ selected }: { selected: CreativeAsset | null }
             </div>
           </div>
 
-          {history.isLoading ? (
+          {loading ? (
             <div className="mt-2 grid grid-cols-3 gap-1.5">
               {Array.from({ length: 6 }, (_, index) => (
                 <Skeleton key={index} className="h-[74px] rounded-md" />
@@ -599,7 +594,7 @@ export function PlaytestContent({ selected }: { selected: CreativeAsset | null }
           }
         >
           <KV label="当前动作" value={actionLabel} mono={false} />
-          <KV label="渲染来源" value={meta.source ?? "—"} />
+          <KV label="渲染来源" value={bundledPlay ? meta.strips[uiAction]?.engine ?? "—" : meta.source ?? "—"} />
           <KV
             label="帧率"
             value={<span ref={fpsMeterRef} aria-label="舞台帧率">— FPS</span>}
@@ -663,6 +658,7 @@ export function PlaytestContent({ selected }: { selected: CreativeAsset | null }
         batchTotal={batchData?.total ?? 0}
         batchStartedAt={batchData?.created_at}
         batchSyncError={batch.error ? String(batch.error).slice(0, 140) : null}
+        readOnly={bundledPlay}
         missingCount={assets.metadataLoading ? 0 : missingCount}
         aiReadyCount={aiReadyCount}
         phase={assets.phase}
@@ -704,7 +700,7 @@ export function PlaytestContent({ selected }: { selected: CreativeAsset | null }
 
       <PlaytestCharacterPicker
         open={pickerOpen}
-        loading={history.isLoading}
+        loading={loading}
         people={people}
         selectedId={selected?.id}
         onClose={() => setPickerOpen(false)}

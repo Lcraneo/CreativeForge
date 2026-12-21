@@ -1,3 +1,4 @@
+import { isBundledPlayer } from "../lib/playMode";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -465,7 +466,7 @@ export default function Layout() {
             )}
           </NavLink>
 
-          {contextId && (
+          {contextId && !isBundledPlayer(contextId) && (
             <NavLink to={href("/asset")} className="hidden lg:block">
               <Badge tone="primary" icon="cube">
                 {contextId}

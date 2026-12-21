@@ -12,6 +12,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { bundledPlay, stageMotion } from "../../lib/playCatalog";
 import { api } from "../../api/client";
 import type { PlaytestCharacter, PlaytestStrip } from "../../types";
 
@@ -152,12 +153,13 @@ export function usePlaytestAssets(assetId: string | null) {
   const core = useQuery({
     queryKey: ["playtest-previews-core", assetId],
     queryFn: () =>
-      api.playtestPreviews(assetId!, { actions: PRIORITY_ACTIONS }),
+      bundledPlay ? stageMotion(assetId!, PRIORITY_ACTIONS) : api.playtestPreviews(assetId!, { actions: PRIORITY_ACTIONS }),
     enabled: Boolean(assetId),
   });
   const rest = useQuery({
     queryKey: ["playtest-previews-rest", assetId],
     queryFn: async () => {
+      if (bundledPlay) return stageMotion(assetId!, REST_ACTIONS);
       await Promise.race([idleWait(1500), eagerGate]);
       return api.playtestPreviews(assetId!, { actions: REST_ACTIONS });
     },

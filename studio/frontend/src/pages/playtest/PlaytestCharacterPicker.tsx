@@ -7,12 +7,13 @@
 import { useEffect, useRef } from "react";
 import { Badge, Button, EmptyState, SafeImage, Skeleton, cx } from "../../components/ui";
 import { Icon } from "../../components/icons";
-import type { HistorySummary } from "../../types";
+import type { PlayablePerson } from "./usePlaytestPeople";
+import { bundledPlay } from "../../lib/playCatalog";
 
 export interface PlaytestCharacterPickerProps {
   open: boolean;
   loading: boolean;
-  people: HistorySummary[];
+  people: PlayablePerson[];
   selectedId?: string | null;
   onClose: () => void;
   onSelect: (assetId: string) => void;
@@ -45,7 +46,7 @@ export function PlaytestCharacterPicker(props: PlaytestCharacterPickerProps) {
       >
         <div className="mb-3 flex items-center gap-2 border-b border-line-subtle pb-3">
           <span className="font-serif text-[17px] font-black text-ink">选择试玩人物</span>
-          <span className="cf-ref">近期生成</span>
+          <span className="cf-ref">{bundledPlay ? "内置角色" : "近期生成"}</span>
           <Badge tone="neutral" icon="cube">
             {people.length} 位候选
           </Badge>

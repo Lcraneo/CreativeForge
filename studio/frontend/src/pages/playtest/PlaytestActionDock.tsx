@@ -299,6 +299,7 @@ export interface PlaytestActionDockProps {
   missingCount: number;
   aiReadyCount: number;
   phase: (key: string) => StripPhase;
+  readOnly?: boolean;
   assetSelected: boolean;
   onSelect: (key: string) => void;
   onResumeLive: () => void;
@@ -360,7 +361,7 @@ export function PlaytestActionDock(props: PlaytestActionDockProps) {
         ) : (
           <Badge tone="neutral">Live · 实时控制</Badge>
         )}
-        {assetSelected && (
+        {!props.readOnly && assetSelected && (
           <span title="AI 动画按角色独立保存；切换角色后需要为该角色补齐">
             <Badge tone={missingCount === 0 ? "success" : "warning"}>
               本角色 AI {aiReadyCount}/{actions.length}
@@ -373,7 +374,7 @@ export function PlaytestActionDock(props: PlaytestActionDockProps) {
           </Button>
         )}
         <span className="ml-auto flex flex-wrap items-center justify-end gap-2">
-          {assetSelected && missingCount > 0 && (
+          {!props.readOnly && assetSelected && missingCount > 0 && (
             <Button
               variant="primary"
               size="sm"
@@ -425,7 +426,7 @@ export function PlaytestActionDock(props: PlaytestActionDockProps) {
             const localApproved = facingReview && humanFacingApproved[facingReview.animation_id];
             const needsFacingReview = facingReview &&
               !(localApproved ?? facingReview.delivery_approved);
-            const canGenerate = !isAi && (!batchDone || needsFacingReview) && !generationLocked;
+            const canGenerate = !props.readOnly && !isAi && (!batchDone || needsFacingReview) && !generationLocked;
             return (
               <div
                 key={key}
